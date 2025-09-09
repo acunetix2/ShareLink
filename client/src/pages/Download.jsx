@@ -27,7 +27,7 @@ export default function Download() {
 
         setFiles(categorized);
       } catch (err) {
-        console.error("❌ Error fetching files:", err);
+        console.error("Error fetching files:", err);
       } finally {
         setLoading(false);
       }
@@ -87,11 +87,11 @@ export default function Download() {
               {/* File Info */}
               <div className="text-sm text-gray-600 mt-2 space-y-1">
                 <p>
-                  📄 Type:{" "}
-                  <span className="font-medium capitalize">{file.type}</span>
+                  Name:{" "}
+                  <span className="font-medium capitalize">{file.name}</span>
                 </p>
                 <p>
-                  ⏰{" "}
+                  Date:{" "}
                   {file.createdAt
                     ? new Date(file.createdAt).toLocaleString()
                     : "N/A"}

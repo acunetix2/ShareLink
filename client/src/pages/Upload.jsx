@@ -1,16 +1,15 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import axios from "axios";
 
-// ✅ Reusable AlertCard Component
-function AlertCard({ type, title, message, onClose }) {
+function AlertCard({ type, title, message, onClose, shareLink }) {
   const isSuccess = type === "success";
 
   return (
-    <div className="fixed top-5 right-5 z-50">
-      <Card className="w-[300px] shadow-lg border rounded-2xl">
+    <div className="fixed top-5 right-5 z-50 animate-fade-in">
+      <Card className="w-[320px] shadow-lg border rounded-2xl">
         <CardHeader className="flex flex-col items-center space-y-2">
           <div
             className={`w-12 h-12 flex items-center justify-center rounded-full ${
@@ -35,6 +34,26 @@ function AlertCard({ type, title, message, onClose }) {
         </CardHeader>
         <CardContent className="text-center text-sm text-gray-600 space-y-4">
           <p>{message}</p>
+
+          {isSuccess && shareLink && (
+            <div className="space-y-2">
+              <a
+                href={shareLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block bg-gray-100 rounded-lg p-2 break-all text-xs text-blue-600 hover:underline"
+              >
+                {shareLink}
+              </a>
+              <Button
+                className="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white"
+                onClick={() => navigator.clipboard.writeText(shareLink)}
+              >
+                Copy Link
+              </Button>
+            </div>
+          )}
+
           <Button
             className={`w-full rounded-xl ${
               isSuccess
@@ -43,7 +62,7 @@ function AlertCard({ type, title, message, onClose }) {
             } text-white`}
             onClick={onClose}
           >
-            {isSuccess ? "Done" : "Take Action"}
+            {isSuccess ? "Done" : "Close"}
           </Button>
         </CardContent>
       </Card>
@@ -56,14 +75,21 @@ export default function Upload() {
   const [dragActive, setDragActive] = useState(false);
   const [progress, setProgress] = useState(0);
   const [uploading, setUploading] = useState(false);
-  const [alert, setAlert] = useState(null); // {type, title, message}
+  const [alert, setAlert] = useState(null);
+  const [shareLink, setShareLink] = useState("");
 
-  // Handle file select
+  // Auto-dismiss alert after 5 seconds
+  useEffect(() => {
+    if (alert) {
+      const timer = setTimeout(() => setAlert(null), 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [alert]);
+
   const handleFile = (f) => {
     if (f && f[0]) setFile(f[0]);
   };
 
-  // Drag events
   const handleDragOver = (e) => {
     e.preventDefault();
     setDragActive(true);
@@ -77,7 +103,6 @@ export default function Upload() {
     handleFile(e.dataTransfer.files);
   };
 
-  // Upload to backend
   const handleUpload = async () => {
     if (!file) return;
 
@@ -88,7 +113,7 @@ export default function Upload() {
       const formData = new FormData();
       formData.append("file", file);
 
-      await axios.post("http://localhost:5000/api/upload", formData, {
+      const res = await axios.post("http://localhost:5000/api/upload", formData, {
         headers: { "Content-Type": "multipart/form-data" },
         onUploadProgress: (event) => {
           const percent = Math.round((event.loaded * 100) / event.total);
@@ -96,7 +121,10 @@ export default function Upload() {
         },
       });
 
+      const link = `http://localhost:5000${res.data.url}`;
+
       setUploading(false);
+      setShareLink(link);
       setAlert({
         type: "success",
         title: "Success",
@@ -108,21 +136,21 @@ export default function Upload() {
       setUploading(false);
       setAlert({
         type: "error",
-        title: "Warning!!",
-        message: "Upload failed. Please try again.",
+        title: "Upload Failed",
+        message: "Something went wrong. Please try again.",
       });
     }
   };
 
   return (
     <div className="min-h-screen flex justify-center items-center bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 py-10">
-      {/* Alert Card */}
       {alert && (
         <AlertCard
           type={alert.type}
           title={alert.title}
           message={alert.message}
           onClose={() => setAlert(null)}
+          shareLink={shareLink}
         />
       )}
 
@@ -134,7 +162,6 @@ export default function Upload() {
         </CardHeader>
 
         <CardContent className="space-y-5">
-          {/* Drag & Drop Zone */}
           <div
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
@@ -154,7 +181,6 @@ export default function Upload() {
             )}
           </div>
 
-          {/* File input */}
           <input
             type="file"
             id="fileInput"
@@ -169,7 +195,6 @@ export default function Upload() {
             Choose File
           </Button>
 
-          {/* Upload button */}
           <Button
             className="w-full bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl"
             onClick={handleUpload}
@@ -178,7 +203,6 @@ export default function Upload() {
             {uploading ? "Uploading..." : "Upload"}
           </Button>
 
-          {/* Progress bar */}
           {uploading && (
             <div className="mt-2">
               <Progress

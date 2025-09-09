@@ -22,7 +22,7 @@ export default function Home() {
               ShareLink makes it <span className="font-semibold text-indigo-600">easy</span> to 
               upload and download <span className="text-pink-600 font-medium">photos</span>, 
               <span className="text-green-600 font-medium"> music</span>, and 
-              <span className="text-blue-600 font-medium"> videos</span> across devices —
+              <span className="text-blue-600 font-medium"> videos</span> across devices 
               without cables, accounts, or complicated setups.  
             </p>
             <p className="text-base text-gray-600">
