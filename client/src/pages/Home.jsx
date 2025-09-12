@@ -11,7 +11,7 @@ export default function Home() {
              Welcome to ShareLink
           </CardTitle>
           <p className="mt-2 text-lg text-gray-600">
-            Fast, Secure & Cable-Free File Sharing
+            Fast & Cable-Free File Sharing
           </p>
         </CardHeader>
 
@@ -27,8 +27,7 @@ export default function Home() {
             </p>
             <p className="text-base text-gray-600">
               Simply <strong>upload your file</strong>, share the unique link, and 
-              <strong> download anywhere</strong>. Perfect for students, professionals, 
-              and anyone who values speed and simplicity.
+              <strong> download anywhere</strong>. 
             </p>
           </section>
 
@@ -47,7 +46,7 @@ export default function Home() {
               <div className="p-6 bg-green-100/80 rounded-2xl shadow-md hover:shadow-lg transition">
                 <h3 className="font-semibold text-green-600 mb-2">🎵 Music</h3>
                 <p className="text-gray-700 text-sm">
-                  Upload and listen to your favorite tracks anywhere.
+                  Upload and transfer your files anywhere anytime.
                 </p>
               </div>
               <div className="p-6 bg-blue-100/80 rounded-2xl shadow-md hover:shadow-lg transition">

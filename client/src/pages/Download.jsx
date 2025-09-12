@@ -16,7 +16,7 @@ export default function Download() {
   useEffect(() => {
     const fetchFiles = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/files");
+        const res = await axios.get("https://sharelink-iao6.onrender.com/api/files");
         const categorized = { photos: [], music: [], videos: [] };
 
         res.data.forEach((file) => {
@@ -41,18 +41,18 @@ export default function Download() {
       case "image":
         return (
           <img
-            src={`http://localhost:5000${file.url}`}
+            src={`https://sharelink-iao6.onrender.com${file.url}`}
             alt={file.name}
             className="w-full h-40 object-cover rounded-lg"
           />
         );
       case "audio":
-        return <audio controls src={`http://localhost:5000${file.url}`} className="w-full mt-2" />;
+        return <audio controls src={`https://sharelink-iao6.onrender.com${file.url}`} className="w-full mt-2" />;
       case "video":
         return (
           <video
             controls
-            src={`http://localhost:5000${file.url}`}
+            src={`https://sharelink-iao6.onrender.com${file.url}`}
             className="w-full h-40 rounded-lg"
           />
         );

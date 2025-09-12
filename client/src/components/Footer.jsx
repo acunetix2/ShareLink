@@ -3,7 +3,7 @@ export default function Footer() {
     <footer className="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-gray-300 mt-12 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
         <div>
-          <h2 className="text-2xl font-extrabold bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+          <h2 className="text-2xl font-extrabold bg-gradient-to-r from-indigo-700 via-blue-400 to-pink-400 bg-clip-text text-transparent">
             ShareLink
           </h2>
           <p className="text-sm text-gray-400 mt-3 leading-relaxed">
@@ -18,7 +18,7 @@ export default function Footer() {
               <a href="/" className="hover:text-indigo-400 transition">Home</a>
             </li>
             <li>
-              <a href="/upload" className="hover:text-purple-400 transition">Upload</a>
+              <a href="/upload" className="hover:text-purple-400 transition text-green-700">Upload</a>
             </li>
             <li>
               <a href="/download" className="hover:text-pink-400 transition">Download</a>
@@ -29,7 +29,7 @@ export default function Footer() {
           <h3 className="font-semibold text-lg text-white mb-3">Contact</h3>
           <p className="text-sm text-gray-400">support@mediashare.com</p>
           <p className="text-sm text-gray-400 mt-1">
-            &copy; {new Date().getFullYear()} ShareLink
+            &copy; {new Date().getFullYear()} ShareLink Team
           </p>
         </div>
       </div>

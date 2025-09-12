@@ -8,21 +8,21 @@ It allows users to securely **upload, share, and download** files (photos, music
 ---
 
 ## ✨ Features
-- 📤 **Upload files** with drag & drop or manual selection
-- 🔗 **Generate shareable links** after upload
-- 📥 **Download files** easily via provided links
-- 🎨 **Modern UI** with Tailwind CSS & shadcn/ui
-- ⚡ **Progress bar & alerts** for uploads
-- 🔒 **Secure storage** with MongoDB backend
+- 📤 Upload files** with drag & drop or manual selection
+- 🔗 Generate shareable links** after upload
+- 📥 Download files easily via provided links
+- 🎨 Modern UI with Tailwind CSS & shadcn/ui
+- ⚡ Progress bar & alerts for uploads
+- 🔒 Secure storage with MongoDB backend
 - 🌐 Works both **online and offline**
 
 ---
 
 ## 🛠️ Tech Stack
-- **Frontend:** React, Vite, Tailwind CSS, shadcn/ui
-- **Backend:** Node.js, Express.js, Multer (file uploads)
-- **Database:** MongoDB (Atlas or local instance)
-- **Hosting Options:** Vercel / Netlify (frontend) + Render / Railway / Heroku (backend)
+- Frontend: React, Vite, Tailwind CSS, shadcn/ui
+- Backend: Node.js, Express.js, Multer (file uploads)
+- Database: MongoDB 
+
 
 ---
 
