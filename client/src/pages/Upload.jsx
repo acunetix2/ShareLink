@@ -121,7 +121,7 @@ export default function Upload() {
         },
       });
 
-      const link = `http://localhost:5000${res.data.url}`;
+      const link = `https://sharelink-iao6.onrender.com${res.data.url}`;
 
       setUploading(false);
       setShareLink(link);
