@@ -1,32 +1,27 @@
 // backend/controllers/fileController.js
-import mongoose from "mongoose";
-import dotenv from "dotenv";
+import File from "../models/File.js";
 
-dotenv.config();
-
-const conn = mongoose.connection;
-let gfs;
-
-conn.once("open", () => {
-  gfs = new mongoose.mongo.GridFSBucket(conn.db, {
-    bucketName: "uploads",
-  });
-});
-
-// Handle file upload (GridFS already stores the file)
+// Handle file upload
 export const uploadFile = async (req, res) => {
   try {
     if (!req.file) return res.status(400).json({ error: "No file uploaded" });
 
-    res.json({
-      message: "✅ File uploaded successfully!",
-      file: {
-        filename: req.file.filename,
-        id: req.file.id,
-        mimetype: req.file.mimetype,
-      },
-      url: `/api/files/${req.file.filename}`, // direct access endpoint
+    const fileType = req.file.mimetype.startsWith("image")
+      ? "image"
+      : req.file.mimetype.startsWith("audio")
+      ? "audio"
+      : req.file.mimetype.startsWith("video")
+      ? "video"
+      : "other";
+
+    const file = new File({
+      name: req.file.originalname,
+      url: `/uploads/${req.file.filename}`,
+      type: fileType,
     });
+
+    await file.save();
+    res.json({ message: "✅ File uploaded successfully!", file });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Upload failed" });
@@ -36,24 +31,9 @@ export const uploadFile = async (req, res) => {
 // List all files
 export const listFiles = async (req, res) => {
   try {
-    const files = await conn.db.collection("uploads.files").find().toArray();
+    const files = await File.find().sort({ createdAt: -1 });
     res.json(files);
   } catch (err) {
     res.status(500).json({ error: "Failed to fetch files" });
-  }
-};
-
-// Get single file (stream)
-export const getFile = async (req, res) => {
-  try {
-    gfs.find({ filename: req.params.filename }).toArray((err, files) => {
-      if (!files || files.length === 0) {
-        return res.status(404).json({ error: "File not found" });
-      }
-
-      gfs.openDownloadStreamByName(req.params.filename).pipe(res);
-    });
-  } catch (err) {
-    res.status(500).json({ error: "Failed to fetch file" });
   }
 };
