@@ -103,7 +103,7 @@ export default function Download() {
                 asChild
                 className="mt-3 w-full bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl"
               >
-                <a href={`http://localhost:5000${file.url}`} download>
+                <a href={`https://sharelink-iao6.onrender.com${file.url}`} download>
                   Download
                 </a>
               </Button>
