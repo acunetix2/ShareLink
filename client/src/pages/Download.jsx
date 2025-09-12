@@ -16,7 +16,9 @@ export default function Download() {
   useEffect(() => {
     const fetchFiles = async () => {
       try {
-        const res = await axios.get("https://sharelink-iao6.onrender.com/api/files");
+        const res = await axios.get(
+          "https://sharelink-iao6.onrender.com/api/files"
+        );
         const categorized = { photos: [], music: [], videos: [] };
 
         res.data.forEach((file) => {
@@ -36,23 +38,33 @@ export default function Download() {
     fetchFiles();
   }, []);
 
+  // ✅ Generate GridFS file URL
+  const getFileUrl = (id) =>
+    `https://sharelink-iao6.onrender.com/api/file/${id}`;
+
   const renderPreview = (file) => {
     switch (file.type) {
       case "image":
         return (
           <img
-            src={`https://sharelink-iao6.onrender.com${file.url}`}
+            src={getFileUrl(file._id)}
             alt={file.name}
             className="w-full h-40 object-cover rounded-lg"
           />
         );
       case "audio":
-        return <audio controls src={`https://sharelink-iao6.onrender.com${file.url}`} className="w-full mt-2" />;
+        return (
+          <audio
+            controls
+            src={getFileUrl(file._id)}
+            className="w-full mt-2"
+          />
+        );
       case "video":
         return (
           <video
             controls
-            src={`https://sharelink-iao6.onrender.com${file.url}`}
+            src={getFileUrl(file._id)}
             className="w-full h-40 rounded-lg"
           />
         );
@@ -74,7 +86,7 @@ export default function Download() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
         {files[category].map((file) => (
           <Card
-            key={file._id || file.id}
+            key={file._id}
             className="p-4 shadow-lg hover:shadow-xl bg-white/70 backdrop-blur-md border border-gray-200 transition-all duration-300 rounded-2xl"
           >
             <CardContent className="flex flex-col items-center text-center space-y-3">
@@ -84,7 +96,6 @@ export default function Download() {
 
               {renderPreview(file)}
 
-              {/* File Info */}
               <div className="text-sm text-gray-600 mt-2 space-y-1">
                 <p>
                   Name:{" "}
@@ -98,12 +109,12 @@ export default function Download() {
                 </p>
               </div>
 
-              {/* Download button */}
+              {/* ✅ Download from MongoDB */}
               <Button
                 asChild
                 className="mt-3 w-full bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl"
               >
-                <a href={`https://sharelink-iao6.onrender.com${file.url}`} download>
+                <a href={getFileUrl(file._id)} download>
                   Download
                 </a>
               </Button>

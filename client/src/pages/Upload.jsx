@@ -78,7 +78,7 @@ export default function Upload() {
   const [alert, setAlert] = useState(null);
   const [shareLink, setShareLink] = useState("");
 
-  // Auto-dismiss alert after 5 seconds
+  // Auto-dismiss alert after 5s
   useEffect(() => {
     if (alert) {
       const timer = setTimeout(() => setAlert(null), 5000);
@@ -113,15 +113,21 @@ export default function Upload() {
       const formData = new FormData();
       formData.append("file", file);
 
-      const res = await axios.post("https://sharelink-iao6.onrender.com/api/upload", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-        onUploadProgress: (event) => {
-          const percent = Math.round((event.loaded * 100) / event.total);
-          setProgress(percent);
-        },
-      });
+      // ✅ Upload to backend
+      const res = await axios.post(
+        "https://sharelink-iao6.onrender.com/api/upload",
+        formData,
+        {
+          headers: { "Content-Type": "multipart/form-data" },
+          onUploadProgress: (event) => {
+            const percent = Math.round((event.loaded * 100) / event.total);
+            setProgress(percent);
+          },
+        }
+      );
 
-      const link = `https://sharelink-iao6.onrender.com${res.data.url}`;
+      // ✅ Use backend’s returned fileId for MongoDB GridFS link
+      const link = `https://sharelink-iao6.onrender.com/api/file/${res.data.fileId}`;
 
       setUploading(false);
       setShareLink(link);

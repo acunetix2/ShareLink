@@ -1,26 +1,20 @@
+// backend/middleware/upload.js
 import multer from "multer";
-import path from "path";
+import { GridFsStorage } from "multer-gridfs-storage";
+import dotenv from "dotenv";
 
-// Storage config
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, "uploads/");
-  },
-  filename: (req, file, cb) => {
-    cb(null, Date.now() + path.extname(file.originalname));
+dotenv.config();
+
+const storage = new GridFsStorage({
+  url: process.env.MONGO_URI, // ✅ your MongoDB Atlas connection string
+  options: { useNewUrlParser: true, useUnifiedTopology: true },
+  file: (req, file) => {
+    return {
+      bucketName: "uploads", // GridFS collection name => uploads.files & uploads.chunks
+      filename: Date.now() + "-" + file.originalname,
+    };
   },
 });
 
-// File filter
-const fileFilter = (req, file, cb) => {
-  const allowed = ["image/", "video/", "audio/"];
-  if (allowed.some((type) => file.mimetype.startsWith(type))) {
-    cb(null, true);
-  } else {
-    cb(new Error("Invalid file type"), false);
-  }
-};
-
-const upload = multer({ storage, fileFilter });
-
+const upload = multer({ storage });
 export default upload;
